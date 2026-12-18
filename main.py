@@ -1,16 +1,22 @@
-
 from fastapi import FastAPI
-app=FastAPI()
 
-@app.get("/")
+app = FastAPI()
+
+student = {"name": "John", "age": 21, "course": "Python"}
+
+@app.get("/student")
 def get_student():
-  return{"student":"John Doe","age":20,"major":"Computer Science"}
+    return student
 
 @app.post("/student")
-def post_student():
-    return{"message":"Student data received successfully."}
+def add_student():
+    return {"message": "Student added successfully"}
+
+@app.put("/student")
+def update_student():
+    student["age"] = 22
+    return {"message": "Student updated successfully", "student": student}
 
 @app.delete("/student")
 def delete_student():
-    return{"message":"Student data deleted successfully."}
-
+    return {"message": "Student deleted successfully"}
